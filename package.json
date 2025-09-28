@@ -1,0 +1,36 @@
+{
+  "name": "zluri-employee-app-catalog",
+  "version": "1.0.0",
+  "description": "Interactive Employee App Catalog for Zluri - A comprehensive SaaS discovery and request management platform",
+  "main": "app/index.html",
+  "scripts": {
+    "start": "cd app && python -m http.server 8080",
+    "dev": "cd app && python -m http.server 3000",
+    "build": "echo 'Static site - no build required'",
+    "serve": "npx serve app -p 8080",
+    "deploy": "gh-pages -d app"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MadhurToshniwal/zluri-saas-app.git"
+  },
+  "keywords": [
+    "zluri",
+    "saas",
+    "employee-catalog",
+    "app-discovery",
+    "product-management",
+    "enterprise-software",
+    "interactive-demo"
+  ],
+  "author": "Madhur Toshniwal <madhurtoshniwal03@gmail.com>",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/MadhurToshniwal/zluri-saas-app/issues"
+  },
+  "homepage": "https://madhurtoshniwal.github.io/zluri-saas-app",
+  "devDependencies": {
+    "gh-pages": "^6.0.0",
+    "serve": "^14.2.0"
+  }
+}

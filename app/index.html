@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zluri Employee App Catalog – Interactive Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="primary-header">
+      <div>
+        <h1>Zluri Employee App Catalog</h1>
+        <p class="subtitle">Discover, request, and adopt the right SaaS tools in minutes.</p>
+      </div>
+      <div class="header-actions">
+        <div class="app-shell">
+          <header class="app-header">
+            <div class="branding">
+              <h1>Zluri Employee App Catalog</h1>
+              <p class="subtitle">One place for employees to see what’s available, launch apps, and request what’s next.</p>
+            </div>
+            <div class="header-actions">
+              <div class="persona-card" aria-live="polite">
+                <span class="eyebrow">Viewing as</span>
+                <strong id="personaName">Nina Patel</strong>
+                <span id="personaRole" class="persona-role">Marketing Associate</span>
+              </div>
+              <label class="persona-select">
+                <span>Switch persona</span>
+                <select id="personaSelect">
+                  <option value="newHire">New Hire – Marketing</option>
+                  <option value="existing">Existing Employee – Product</option>
+                  <option value="roleSwitch">Role Switcher – Sales → Customer Success</option>
+                  <option value="manager">Team Manager</option>
+                </select>
+              </label>
+              <button id="openPlaybook" class="ghost">Team playbooks</button>
+            </div>
+          </header>
+
+          <section class="hero">
+            <div class="card search-card">
+              <div class="section-header">
+                <div>
+                  <h2>Find the right tool</h2>
+                  <p class="section-subtitle">Search by use case, department, or capability.</p>
+                </div>
+              </div>
+              <div class="search-bar">
+                <span class="icon">🔍</span>
+                <input id="searchInput" type="search" placeholder="Try “roadmap planning” or “collaboration”" autocomplete="off" />
+                <button id="clearSearch" class="ghost small" aria-label="Clear search">Clear</button>
+              </div>
+              <p class="eyebrow">Quick suggestions</p>
+              <div class="chip-row" id="smartSuggestions"></div>
+            </div>
+
+            <div class="card focus-card">
+              <h2>Top priorities</h2>
+              <p class="section-subtitle" id="personaFocusIntro">We’ll tailor recommendations to your focus areas.</p>
+              <ul class="focus-list" id="personaFocusList"></ul>
+            </div>
+
+            <aside class="card health-card" id="licenseHealth">
+              <h2>License health</h2>
+              <p class="meta">Loading personalized insights…</p>
+            </aside>
+          </section>
+
+          <main class="main-content">
+            <section class="section">
+              <div class="section-header">
+                <div>
+                  <h2>My toolkit</h2>
+                  <p class="section-subtitle">Apps you already have and launch most.</p>
+                </div>
+                <button id="toggleFocusMode" class="ghost small">Focus mode</button>
+              </div>
+              <div class="quick-launch" id="quickLaunch"></div>
+            </section>
+
+            <section class="section cards-section">
+              <div class="cards-grid">
+                <div class="panel" id="recommendedPanel">
+                  <div class="panel-header">
+                    <h3>Recommended for you</h3>
+                    <p class="panel-subtitle">Based on role, peers, and license availability.</p>
+                  </div>
+                  <ul class="list" id="recommendedList"></ul>
+                </div>
+                <div class="panel" id="requestsPanel">
+                  <div class="panel-header">
+                    <h3>Requests</h3>
+                    <p class="panel-subtitle">Track progress and know who’s approving.</p>
+                  </div>
+                  <div id="requestsTimeline"></div>
+                </div>
+                <div class="panel" id="nudgesPanel">
+                  <div class="panel-header">
+                    <h3>Helpful nudges</h3>
+                    <p class="panel-subtitle">Adoption tips and license hygiene reminders.</p>
+                  </div>
+                  <ul class="list" id="nudgesList"></ul>
+                </div>
+              </div>
+            </section>
+
+            <section class="section catalog-section" aria-labelledby="discoverHeading">
+              <div class="section-header">
+                <div>
+                  <h2 id="discoverHeading">Explore the catalog</h2>
+                  <p class="section-subtitle">Browse curated collections or filter the full library.</p>
+                </div>
+              </div>
+              <div class="filter-controls" role="toolbar" aria-label="Catalog filters">
+                <label>
+                  Status
+                  <select id="statusFilter">
+                    <option value="all">All</option>
+                    <option value="assigned">Assigned</option>
+                    <option value="eligible">Eligible</option>
+                    <option value="request">Request access</option>
+                  </select>
+                </label>
+                <label>
+                  Department
+                  <select id="departmentFilter">
+                    <option value="all">All</option>
+                  </select>
+                </label>
+                <label>
+                  Function
+                  <select id="functionFilter">
+                    <option value="all">All</option>
+                  </select>
+
+  <div id="requestDialog" class="dialog" aria-hidden="true">
+
+              <div class="collections" id="collections"></div>
+
+              <div class="app-grid" id="catalogGrid" role="list"></div>
+            </section>
+          </main>
+        </div>
+        <div class="playbook-grid" id="playbookGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <template id="appCardTemplate">
+    <article class="app-card" role="listitem">
+      <div class="app-card-header">
+        <div>
+          <span class="badge" data-status=""></span>
+          <h3 class="app-card-title"></h3>
+          <p class="app-card-tagline"></p>
+        </div>
+        <button class="icon-button" data-action="favorite" aria-label="Add to favorites">☆</button>
+      </div>
+      <ul class="chip-group"></ul>
+      <div class="app-card-footer">
+        <div class="sla"></div>
+        <div class="cta-group"></div>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
